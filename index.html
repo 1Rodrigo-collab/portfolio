@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>José Rodrigo — Back-end e Análise de Dados</title>
+  <meta name="description" content="Portfólio de José Rodrigo Pereira de Andrade, estudante de Análise e Desenvolvimento de Sistemas em busca de estágio em back-end ou análise de dados.">
+
+  <script>
+    // Tema: claro por padrão; se a pessoa já escolheu outro, usa o escolhido
+    document.documentElement.dataset.theme = localStorage.getItem('tema-site') || 'claro';
+    document.documentElement.classList.add('js'); // ativa as animações de entrada
+    // tela de boas-vindas: aparece uma vez por aba (quem recarrega não espera de novo)
+    if (!sessionStorage.getItem('boasVindas')) document.documentElement.classList.add('com-loader');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ TELA DE BOAS-VINDAS ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__box">
+      <p class="loader__title" data-texto="Bem-vindo ao meu portfólio"></p>
+      <p class="loader__pct">0%</p>
+      <div class="loader__bar"><span></span></div>
+      <p class="loader__status">carregando</p>
+    </div>
+    <p class="loader__skip">clique ou aperte qualquer tecla para pular</p>
+  </div>
+
+  <!-- ============ MENU FLUTUANTE ============ -->
+  <header class="header">
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Início</span>
+      </a>
+      <a href="#sobre">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>Sobre</span>
+      </a>
+      <a href="#projetos">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>
+        <span>Projetos</span>
+      </a>
+      <a href="#contato">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>Contato</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ INÍCIO ============ -->
+    <section class="hero" id="inicio">
+      <p class="badge"><span class="badge__dot" aria-hidden="true"></span>Disponível para estágio</p>
+
+      <h1>Olá, eu sou <span class="hero__name">José Rodrigo</span></h1>
+
+      <!-- As profissões que aparecem sendo digitadas ficam no js/main.js (lista "papeis") -->
+      <p class="role" aria-label="Back-end e análise de dados">
+        <span class="role__text" aria-hidden="true">Desenvolvedor Back-end</span><span class="cursor" aria-hidden="true"></span>
+      </p>
+
+      <p class="hero__text">
+        Sou estudante de <mark>Análise e Desenvolvimento de Sistemas</mark> e procuro um estágio em back-end
+        ou análise de dados. Gosto de entender o problema, organizar os dados e transformar isso em código que funciona.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--outline" href="#contato">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          Vamos conversar
+        </a>
+        <a class="btn btn--dark" href="assets/CV%20Rodrigo%20Atualizado%20(2).pdf" download="Curriculo-Jose-Rodrigo-Andrade.pdf">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>
+          Baixar CV
+        </a>
+      </div>
+
+      <div class="follow">
+        <p class="follow__label">Me encontre</p>
+        <div class="follow__icons">
+          <a href="https://github.com/1Rodrigo-collab" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="fill"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/rodrigop18" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="fill"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8.3 18.3H5.7V9.7h2.6zM7 8.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11.3 9.8h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.6V9.7h2.5v1.2c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1z"/></svg>
+          </a>
+          <a href="https://wa.me/5511951855016" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1-2z"/></svg>
+          </a>
+          <a href="mailto:jj6047235@gmail.com" aria-label="E-mail">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cartão de "código" com informações reais sobre você -->
+      <figure class="code-card" aria-label="Resumo em forma de código">
+        <div class="code-card__bar"><i></i><i></i><i></i><span>Rodrigo.java</span></div>
+        <pre><code><span class="k">public class</span> <span class="t">Rodrigo</span> {
+  <span class="t">String</span> curso = <span class="s">"ADS · 4º semestre"</span>;
+  <span class="t">String</span>[] foco = { <span class="s">"Back-end"</span>, <span class="s">"Dados"</span> };
+  <span class="t">String</span>[] stack = { <span class="s">"Java"</span>, <span class="s">"Python"</span>, <span class="s">"SQL"</span> };
+  <span class="k">boolean</span> procurandoEstagio = <span class="k">true</span>;
+}</code></pre>
+      </figure>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section section--alt" id="sobre">
+      <div class="container">
+        <h2 class="section__title">Sobre mim</h2>
+
+        <div class="about">
+          <!--
+            SUA FOTO: salve em assets/foto.jpg e troque o <span class="avatar"> por:
+            <img class="avatar" src="assets/foto.jpg" alt="Foto de José Rodrigo">
+          -->
+          <span class="avatar" aria-hidden="true">JR</span>
+          <div>
+            <h3 class="about__name">José Rodrigo Pereira de Andrade</h3>
+            <p class="about__meta">São Paulo, SP · Universidade Cruzeiro do Sul</p>
+          </div>
+        </div>
+
+        <div class="about__text">
+          <p>
+            Estou no 4º semestre de ADS e procuro um <strong>estágio em back-end ou análise de dados</strong>.
+            Programo principalmente em Java e Python, estudo APIs REST com Spring Boot e já fiz uma aplicação
+            desktop em Java e análises de dados com Pandas.
+          </p>
+          <p>
+            Desde 2022 também trabalho como gestor de tráfego pago, cuidando de campanhas no Google, Meta e TikTok
+            e montando relatórios de desempenho para clientes. Foi ali que peguei o hábito de olhar os números antes de tirar conclusões.
+          </p>
+        </div>
+
+        <div class="block">
+          <h3 class="block__title">Formação</h3>
+          <p class="block__strong">Tecnólogo em Análise e Desenvolvimento de Sistemas</p>
+          <p class="block__small">Universidade Cruzeiro do Sul · 2025 — 2026 (conclusão prevista em dezembro de 2026)</p>
+        </div>
+
+        <div class="block">
+          <h3 class="block__title">Experiência</h3>
+          <div class="job">
+            <p class="block__strong">Comprador <span class="block__muted">· A2 Home</span></p>
+            <p class="block__small">Negociação com fornecedores e planejamento de compras a partir da média de vendas de cada produto, calculada em planilhas no Excel, comprando a quantidade certa para evitar falta e excesso de estoque e reduzir os custos da empresa.</p>
+            <p class="block__small">dez/2025 — dez/2026</p>
+          </div>
+          <div class="job">
+            <p class="block__strong">Gestor de Tráfego Pago <span class="block__muted">· Autônomo</span></p>
+            <p class="block__small">Gestão de campanhas no Google Ads, Meta Ads e TikTok Ads, análise de métricas com foco em conversão e retorno sobre investimento, relatórios de desempenho e atendimento direto aos clientes.</p>
+            <p class="block__small">nov/2022 — hoje</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3 class="block__title">Habilidades técnicas</h3>
+          <dl class="skills">
+            <div><dt>Linguagens</dt><dd><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span></dd></div>
+            <div><dt>Back-end</dt><dd><span class="tag">Spring Boot</span><span class="tag">APIs REST</span><span class="tag">Node.js</span></dd></div>
+            <div><dt>Dados</dt><dd><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">SQL Server</span><span class="tag">MySQL</span></dd></div>
+            <div><dt>Front-end</dt><dd><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React</span></dd></div>
+            <div><dt>Outros</dt><dd><span class="tag">Git e GitHub</span><span class="tag">Scrum</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="block">
+          <h3 class="block__title">Idiomas</h3>
+          <p class="block__small">Inglês intermediário · Espanhol básico</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projetos">
+      <div class="container">
+        <h2 class="section__title section__title--center">Meus projetos</h2>
+        <p class="section__sub">O que construí estudando e trabalhando em grupo</p>
+
+        <div class="projects">
+
+          <article class="project">
+            <a class="project__shot" href="https://esportekids-frontend.vercel.app/login" target="_blank" rel="noopener">
+              <img src="assets/projeto-esportekids.jpg" alt="Tela de login do Esporte Kids" loading="lazy" width="1200" height="750">
+            </a>
+            <div class="project__body">
+              <h3>Esporte Kids</h3>
+              <p class="project__desc">
+                Mini game com cinco modalidades (basquete, futebol, salto a distância, ping pong e boliche), pensado
+                para incentivar crianças a praticar esporte de verdade. Durante as partidas o jogo mostra dicas sobre
+                cada esporte, e cada dica vem seguida de um quiz. O projeto foi proposto para uma instituição pública.
+              </p>
+              <ul class="project__tags"><li>React</li><li>Node.js</li><li>Em grupo</li><li>Scrum Master</li></ul>
+              <details class="project__more">
+                <summary>Ler mais</summary>
+                <p>
+                  Fizemos em grupo, com front-end em React e back-end em Node.js. O time me escolheu como Scrum Master,
+                  então fiquei responsável por organizar as tarefas e conduzir as entregas. Mesmo assim fiz questão de
+                  programar: o mini game de boliche foi desenvolvido por mim.
+                </p>
+                <p>
+                  O mais difícil foi conciliar os dois papéis. Havia muita demanda, e eu precisava dividir o tempo entre
+                  acompanhar o time e escrever o meu código. Aprendi a priorizar melhor e a delegar.
+                </p>
+              </details>
+              <p class="project__links">
+                <a href="https://esportekids-frontend.vercel.app/login" target="_blank" rel="noopener">Ver o site</a>
+                <a href="https://github.com/404-exenotfound/esportekids-frontend" target="_blank" rel="noopener">Front-end</a>
+                <a href="https://github.com/404-exenotfound/esportekids-backend" target="_blank" rel="noopener">Back-end</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__shot" href="https://github.com/1Rodrigo-collab/Sistema-de-Controle-Financeiro" target="_blank" rel="noopener">
+              <img src="assets/projeto-financeiro.jpg" alt="Janela do Sistema de Controle Financeiro com resumo de receitas, despesas e saldo" loading="lazy" width="884" height="611">
+            </a>
+            <div class="project__body">
+              <h3>Sistema de Controle Financeiro</h3>
+              <p class="project__desc">
+                Aplicação desktop para registrar receitas e despesas. Os lançamentos têm categoria e data, podem ser
+                filtrados, e o app calcula o saldo e mostra um gráfico de receitas contra despesas. Os dados ficam salvos
+                em um arquivo CSV e dá para exportar um relatório em texto.
+              </p>
+              <ul class="project__tags"><li>Java</li><li>Swing</li><li>POO</li><li>CSV</li></ul>
+              <details class="project__more">
+                <summary>Ler mais</summary>
+                <p>
+                  Usei o projeto para praticar orientação a objetos em Java: as transações, o gerenciador e cada painel da
+                  interface são classes separadas, e a leitura e gravação usam Java I/O e Streams.
+                </p>
+                <p>
+                  Escolhi salvar em CSV por ser simples: não precisa instalar nada e dá para abrir o arquivo no Excel para
+                  conferir os dados. Se fizesse hoje, trocaria o CSV por um banco de dados como o MySQL e escreveria
+                  testes para os cálculos de saldo.
+                </p>
+              </details>
+              <p class="project__links">
+                <a href="https://github.com/1Rodrigo-collab/Sistema-de-Controle-Financeiro" target="_blank" rel="noopener">Código no GitHub</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__shot project__shot--light" href="https://github.com/1Rodrigo-collab/Primeiro-projeto-de-analise-de-dados" target="_blank" rel="noopener">
+              <img src="assets/projeto-vendas.jpg" alt="Gráfico de barras com o total de vendas por região, gerado no notebook" loading="lazy" width="580" height="455">
+            </a>
+            <div class="project__body">
+              <h3>Análise de Dados de Vendas</h3>
+              <p class="project__desc">
+                Análise exploratória de uma base de vendas em Jupyter Notebook. Organizei os dados com Pandas e olhei o
+                faturamento por região e por categoria, gerando gráficos com Matplotlib e Seaborn. O gráfico acima saiu
+                direto do notebook: o Sudeste lidera as vendas com folga.
+              </p>
+              <ul class="project__tags"><li>Python</li><li>Pandas</li><li>Matplotlib</li><li>Jupyter</li></ul>
+              <details class="project__more">
+                <summary>Ler mais</summary>
+                <p>
+                  O que mais chamou atenção foi a distância entre o Sudeste e as outras regiões. O próximo passo seria
+                  entender o porquê: quais categorias puxam esse resultado e se ele muda ao longo dos meses.
+                </p>
+              </details>
+              <p class="project__links">
+                <a href="https://github.com/1Rodrigo-collab/Primeiro-projeto-de-analise-de-dados" target="_blank" rel="noopener">Notebook no GitHub</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__shot" href="https://projeto-itinerario-2026.vercel.app/" target="_blank" rel="noopener">
+              <img src="assets/projeto-jornada.jpg" alt="Tela do Jornada das Estrelas com a fase Mundo das Cores" loading="lazy" width="1200" height="750">
+            </a>
+            <div class="project__body">
+              <h3>Jornada das Estrelas</h3>
+              <p class="project__desc">
+                Jogo educativo para crianças e adolescentes com Transtorno do Espectro Autista (TEA). O jogo é dividido em
+                fases, como o "Mundo das Cores", com perguntas curtas, pontuação e um "modo calmo".
+                Cuidei da interface, da lógica do jogo e do layout responsivo.
+              </p>
+              <ul class="project__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Acessibilidade</li></ul>
+              <details class="project__more">
+                <summary>Ler mais</summary>
+                <p>
+                  As decisões de acessibilidade vieram da orientação do professor e de conversas com crianças que têm
+                  essas necessidades. Algumas delas testaram o jogo antes de ele estar pronto e gostaram, o que mostrou
+                  que estávamos no caminho certo.
+                </p>
+              </details>
+              <p class="project__links">
+                <a href="https://projeto-itinerario-2026.vercel.app/" target="_blank" rel="noopener">Ver o site</a>
+                <a href="https://github.com/1Rodrigo-collab/jornada-das-estrelas" target="_blank" rel="noopener">Código no GitHub</a>
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="more">Outros projetos e exercícios estão no meu <a href="https://github.com/1Rodrigo-collab" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ ÁREAS ============ -->
+    <section class="section section--alt" id="areas">
+      <div class="container">
+        <h2 class="section__title section__title--center">Onde quero atuar</h2>
+        <p class="section__sub">As áreas que estudo e pratico nos meus projetos</p>
+
+        <div class="areas">
+          <article class="area">
+            <span class="area__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
+            </span>
+            <h3>Back-end</h3>
+            <p>APIs REST com Spring Boot e Node.js, e aplicações em Java com orientação a objetos.</p>
+          </article>
+          <article class="area">
+            <span class="area__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+            </span>
+            <h3>Análise de Dados</h3>
+            <p>Organização e análise de dados com Pandas e SQL, gráficos com Matplotlib e painéis no Power BI.</p>
+          </article>
+          <article class="area">
+            <span class="area__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg>
+            </span>
+            <h3>Front-end</h3>
+            <p>Interfaces responsivas e acessíveis com HTML, CSS, JavaScript e React.</p>
+          </article>
+        </div>
+
+        <p class="center"><a class="btn btn--outline" href="#contato">Entrar em contato
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section" id="contato">
+      <div class="container">
+        <h2 class="section__title section__title--center">Vamos conversar</h2>
+        <p class="section__sub">Se tiver uma vaga de estágio ou quiser falar sobre algum projeto, me chame.</p>
+
+        <div class="contacts">
+          <div class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div class="contact-card__info">
+              <p class="contact-card__label">E-mail</p>
+              <a href="mailto:jj6047235@gmail.com">jj6047235@gmail.com</a>
+            </div>
+            <button class="copy" type="button" data-copy="jj6047235@gmail.com">copiar</button>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1-2z"/></svg></span>
+            <div class="contact-card__info">
+              <p class="contact-card__label">WhatsApp</p>
+              <a href="https://wa.me/5511951855016" target="_blank" rel="noopener">(11) 95185-5016</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="fill"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8.3 18.3H5.7V9.7h2.6zM7 8.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11.3 9.8h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.6V9.7h2.5v1.2c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1z"/></svg></span>
+            <div class="contact-card__info">
+              <p class="contact-card__label">LinkedIn</p>
+              <a href="https://linkedin.com/in/rodrigop18" target="_blank" rel="noopener">in/rodrigop18</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="fill"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+            <div class="contact-card__info">
+              <p class="contact-card__label">GitHub</p>
+              <a href="https://github.com/1Rodrigo-collab" target="_blank" rel="noopener">1Rodrigo-collab</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="ano">2026</span> José Rodrigo Pereira de Andrade</p>
+    <p class="footer__hint">Curioso? Aperte <kbd>`</kbd> no teclado.</p>
+  </footer>
+
+  <!-- Terminal escondido: abre com a tecla ` (comandos no js/main.js) -->
+  <dialog class="terminal" id="terminal" aria-label="Terminal">
+    <div class="terminal__bar">
+      <span class="terminal__title">rodrigo@portfolio: ~</span>
+      <button class="terminal__close" type="button" aria-label="Fechar terminal">esc</button>
+    </div>
+    <div class="terminal__out" id="term-out" aria-live="polite"></div>
+    <form class="terminal__line" id="term-form" autocomplete="off">
+      <label for="term-input">~ $</label>
+      <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Digite um comando">
+    </form>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

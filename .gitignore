@@ -1,0 +1,5 @@
+# versões antigas (só para comparar, não vão para o GitHub)
+_versao-*/
+
+# configuração local do Claude
+.claude/
