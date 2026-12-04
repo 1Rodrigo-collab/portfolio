@@ -166,21 +166,29 @@ if ('IntersectionObserver' in window) {
 
 // ---------- "Sobre mim" digitado quando aparece na tela ----------
 // Mantém negritos e outras marcações: digita nó de texto por nó de texto.
-// Esvazia o parágrafo já no carregamento e devolve a função que o digita depois.
-function prepararParagrafo(p) {
-  const copia = p.cloneNode(true);              // leitores de tela leem o texto inteiro
+// Esvazia o elemento já no carregamento e devolve a função que o digita depois.
+function prepararDigitacao(el) {
+  const copia = el.cloneNode(true);             // leitores de tela leem o texto inteiro
   copia.classList.add('sr-only');
-  p.before(copia);
-  p.setAttribute('aria-hidden', 'true');
-  p.style.minHeight = p.offsetHeight + 'px';    // reserva o espaço para o texto não "pular"
+  el.before(copia);
+  el.setAttribute('aria-hidden', 'true');
+  // reserva o espaço para o texto não "pular" enquanto é digitado
+  el.style.minHeight = el.offsetHeight + 'px';
+  const lado = getComputedStyle(el).display.startsWith('inline') || getComputedStyle(el.parentElement).display.includes('flex');
+  if (lado) el.style.minWidth = el.offsetWidth + 'px';   // etiquetas lado a lado não empurram as vizinhas
+  el.style.visibility = 'hidden';
 
-  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const nos = [];
   while (walker.nextNode()) nos.push(walker.currentNode);
   const textos = nos.map((n) => n.textContent.replace(/\s+/g, ' '));
   nos.forEach((n) => { n.textContent = ''; });
+  const tamanho = textos.join('').trim().length;
 
-  return async (velocidade) => {
+  return async () => {
+    // textos longos são digitados mais rápido, para ninguém ficar esperando
+    const velocidade = tamanho > 80 ? 9 : tamanho > 30 ? 20 : 32;
+    el.style.visibility = '';
     const cursor = document.createElement('span');
     cursor.className = 'cursor cursor--digitando';
     for (let i = 0; i < nos.length; i++) {
@@ -188,31 +196,41 @@ function prepararParagrafo(p) {
       for (const letra of textos[i]) {
         nos[i].textContent += letra;
         let ms = velocidade * (0.5 + Math.random());
-        if (/[.,]/.test(letra)) ms += velocidade * 8;
+        if (/[.,]/.test(letra)) ms += velocidade * 6;
         await espera(ms);
       }
     }
     cursor.remove();
-    p.style.minHeight = '';
-    p.removeAttribute('aria-hidden');
+    el.style.minHeight = '';
+    el.style.minWidth = '';
+    el.removeAttribute('aria-hidden');
     copia.remove();
   };
 }
 
-const sobreNome = $('.about__name');
-if (sobreNome && 'IntersectionObserver' in window) {
-  sobreNome.style.minHeight = sobreNome.offsetHeight + 'px';
-  sobreNome.style.visibility = 'hidden';
-  const digitarParagrafos = $$('.about__text p').map(prepararParagrafo);
-  const observarSobre = new IntersectionObserver(async (entries) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    observarSobre.disconnect();
-    const typing = digitar(sobreNome, { velocidade: 45 });
-    sobreNome.style.visibility = '';
-    await typing;
-    for (const digitarP of digitarParagrafos) await digitarP(14);
-  }, { rootMargin: '0px 0px -15% 0px' });
-  observarSobre.observe(sobreNome);
+// Cada grupo é digitado, em ordem, quando aparece na tela:
+// o nome e os parágrafos do "Sobre mim", depois Formação, Experiência, Habilidades e Idiomas.
+const gruposDigitados = [
+  { gatilho: $('.about__name'), itens: [$('.about__name'), ...$$('.about__text p')] },
+  ...$$('#sobre .block').map((bloco) => ({
+    gatilho: bloco,
+    itens: $$('.block__title, p, dt, .tag', bloco),
+  })),
+].filter((g) => g.gatilho);
+
+if ('IntersectionObserver' in window) {
+  let fila = Promise.resolve();                 // um grupo só começa quando o anterior termina
+  gruposDigitados.forEach((grupo) => {
+    const digitadores = grupo.itens.map(prepararDigitacao);
+    const observar = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observar.disconnect();
+      fila = fila.then(async () => {
+        for (const digitarItem of digitadores) await digitarItem();
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    observar.observe(grupo.gatilho);
+  });
 }
 
 // ---------- Brilho que segue o mouse nos cards de áreas ----------
