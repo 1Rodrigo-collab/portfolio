@@ -157,6 +157,18 @@ kbd {
   padding: 150px 24px 40px;
   text-align: center;
 }
+.hero__foto {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 5px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
 .badge {
   display: inline-flex;
   align-items: center;
