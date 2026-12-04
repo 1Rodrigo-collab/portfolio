@@ -3,3 +3,6 @@ _versao-*/
 
 # configuração local do Claude
 .claude/
+
+# foto original (só o recorte assets/foto.jpg vai para o site)
+assets/WhatsApp Image*
