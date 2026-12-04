@@ -209,13 +209,9 @@ function prepararDigitacao(el) {
 }
 
 // Cada grupo é digitado, em ordem, quando aparece na tela:
-// o nome e os parágrafos do "Sobre mim", depois Formação, Experiência, Habilidades e Idiomas.
+// o nome e os parágrafos do "Sobre mim". (Formação, Experiência etc. só aparecem ao rolar.)
 const gruposDigitados = [
   { gatilho: $('.about__name'), itens: [$('.about__name'), ...$$('.about__text p')] },
-  ...$$('#sobre .block').map((bloco) => ({
-    gatilho: bloco,
-    itens: $$('.block__title, p, dt, .tag', bloco),
-  })),
 ].filter((g) => g.gatilho);
 
 if ('IntersectionObserver' in window) {
