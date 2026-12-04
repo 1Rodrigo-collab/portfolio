@@ -164,6 +164,57 @@ if ('IntersectionObserver' in window) {
   loopPapeis();
 })();
 
+// ---------- "Sobre mim" digitado quando aparece na tela ----------
+// Mantém negritos e outras marcações: digita nó de texto por nó de texto.
+// Esvazia o parágrafo já no carregamento e devolve a função que o digita depois.
+function prepararParagrafo(p) {
+  const copia = p.cloneNode(true);              // leitores de tela leem o texto inteiro
+  copia.classList.add('sr-only');
+  p.before(copia);
+  p.setAttribute('aria-hidden', 'true');
+  p.style.minHeight = p.offsetHeight + 'px';    // reserva o espaço para o texto não "pular"
+
+  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  const nos = [];
+  while (walker.nextNode()) nos.push(walker.currentNode);
+  const textos = nos.map((n) => n.textContent.replace(/\s+/g, ' '));
+  nos.forEach((n) => { n.textContent = ''; });
+
+  return async (velocidade) => {
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor cursor--digitando';
+    for (let i = 0; i < nos.length; i++) {
+      nos[i].after(cursor);
+      for (const letra of textos[i]) {
+        nos[i].textContent += letra;
+        let ms = velocidade * (0.5 + Math.random());
+        if (/[.,]/.test(letra)) ms += velocidade * 8;
+        await espera(ms);
+      }
+    }
+    cursor.remove();
+    p.style.minHeight = '';
+    p.removeAttribute('aria-hidden');
+    copia.remove();
+  };
+}
+
+const sobreNome = $('.about__name');
+if (sobreNome && 'IntersectionObserver' in window) {
+  sobreNome.style.minHeight = sobreNome.offsetHeight + 'px';
+  sobreNome.style.visibility = 'hidden';
+  const digitarParagrafos = $$('.about__text p').map(prepararParagrafo);
+  const observarSobre = new IntersectionObserver(async (entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    observarSobre.disconnect();
+    const typing = digitar(sobreNome, { velocidade: 45 });
+    sobreNome.style.visibility = '';
+    await typing;
+    for (const digitarP of digitarParagrafos) await digitarP(14);
+  }, { rootMargin: '0px 0px -15% 0px' });
+  observarSobre.observe(sobreNome);
+}
+
 // ---------- Brilho que segue o mouse nos cards de áreas ----------
 $$('.area').forEach((card) => {
   card.addEventListener('pointermove', (e) => {

@@ -219,6 +219,7 @@ kbd {
   animation: piscar 1s steps(1) infinite;
 }
 .cursor--digitando { animation: none; }
+.cursor[hidden] { display: none; }
 @keyframes piscar { 50% { opacity: 0; } }
 
 .hero__text { max-width: 620px; margin: 26px auto 0; font-size: 17px; color: var(--text); }
